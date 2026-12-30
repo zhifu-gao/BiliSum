@@ -65,7 +65,7 @@ def probe() -> dict:
 
     # Register torchaudio/lib DLL directory so that libtorchaudio.pyd
     # can resolve its transitive dependencies.  Guards handle WinError 206.
-    if torch is not None:
+    if torch is not None and _original_add_dll_directory is not None:
         _sp = sys.modules["os"].path.dirname(torch.__file__)  # site-packages/torch
         _tal = sys.modules["os"].path.join(sys.modules["os"].path.dirname(_sp), "torchaudio", "lib")
         if sys.modules["os"].path.isdir(_tal):
